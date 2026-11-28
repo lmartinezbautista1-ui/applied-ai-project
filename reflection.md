@@ -63,7 +63,20 @@ I did not accept an AI suggestion as-is when it came to simplifying some algorit
 
 I tested whether marking a daily task complete rolls forward a correctly dated next occurrence (without duplicates, and only for daily tasks), whether the app's relationships hold (owners track their pets, pets track their tasks, and plans track each task's completion status), and whether the scheduler sorts tasks by preferred time across all of an owner's pets, including priority tie-breaking for tasks at the same time. I also verified due-date logic for weekly tasks (due only on their weekday) and conflict detection when two tasks share the same time slot. These tests were important because the rolling-occurrence and scheduling logic are the core behaviors of the app — if completion tracking duplicated tasks or sorting mixed up owners' pets' schedules, users would get an incorrect daily plan, so each test confirms a critical correctness guarantee rather than just surface behavior.
 
+### Human evaluation (documented, watchable-free)
 
+Beyond the automated suite, I ran `python3 main.py` and reviewed its output by hand. Every check below is reproducible with that one command; the results are recorded so they can be read without watching a demo.
+
+| # | What was reviewed | Expected result | Observed result (2026-11-18 run) | Verdict |
+|---|---|---|---|---|
+| H1 | Cross-pet schedule ordering | Tasks sorted by preferred time across both pets | 08:00 → 09:00 → 12:00 → 15:30 → 18:00, unscheduled (`--:--`) last | ✅ Pass |
+| H2 | Conflict detection | Overlaps flagged with times, descriptions, pet names | `WARNING: 2 scheduling conflict(s)` — 08:00 Morning feeding/Brush fur (Buddy), 12:00 Midday feeding (Buddy)/Vet appointment (Luna), including the cross-pet case | ✅ Pass |
+| H3 | Pet-name filter | Only that pet's tasks shown | Luna filter returned exactly Luna's 4 tasks, no Buddy tasks | ✅ Pass |
+| H4 | Completion filter | Completed vs incomplete separated correctly | `Morning feeding` appears only under "completed"; the other 6 under "incomplete" | ✅ Pass |
+| H5 | Combined filter (pet + status) | Both filters compose | Buddy + incomplete → Brush fur, Midday feeding, Evening feeding (Morning feeding excluded as complete) | ✅ Pass |
+| H6 | Metadata display | Time, duration, priority shown per task | e.g. `08:00 - Buddy: Morning feeding (10 minutes, high priority)` | ✅ Pass |
+
+**Result: 6/6 human-review checks passed**, matching the 20/20 automated tests.
 
 **b. Confidence**
 
