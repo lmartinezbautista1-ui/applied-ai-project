@@ -8,7 +8,7 @@ PawPal+ turns scattered pet-care to-dos into a conflict-checked, priority-sorted
 
 ## Architecture Overview
 
-PawPal+ follows a plan–check–explain pipeline, mirrored in [`pawpal_system_diagram.md`](pawpal_system_diagram.md):
+PawPal+ follows a plan–check–explain pipeline, mirrored in the Mermaid source at [`diagrams/system_diagram.md`](diagrams/system_diagram.md):
 
 ```
 Owner input ──▶ Input validation ──▶ Care information retriever
@@ -112,12 +112,12 @@ python3 -m pytest -q
 
 ## Sample Interactions
 
-All three outputs below were produced by running `python3 main.py` on the current code (2026-11-17) — they are real, not mocked.
+All three outputs below were produced by running `python3 main.py` on the current code (2026-11-28) — they are real, not mocked.
 
 **Interaction 1 — mixed-pet day plan, sorted with priority tiebreaker:**
 
 ```
-Today's Schedule - 2026-11-17 | Owner: Luis Martinez
+Today's Schedule - 2026-11-28 | Owner: Luis Martinez
 =============================================
 08:00 - Buddy: Morning feeding (10 minutes, high priority)
 08:00 - Buddy: Brush fur (15 minutes, low priority)
@@ -162,7 +162,7 @@ Filter: Buddy + incomplete
 18:00 - Buddy: Evening feeding (10 minutes, medium priority)
 ```
 
-*What this shows:* `App.filter_tasks(pet_name, completed)` combines pet and status filters, case-insensitively, and re-sorts the results. Because `Morning feeding` was marked complete, it appears only under "completed" and disappears from the incomplete views. In the Streamlit UI, marking a daily task complete also auto-generates tomorrow's occurrence (id like `task-001@2026-11-18`) with duplicate suppression.
+*What this shows:* `App.filter_tasks(pet_name, completed)` combines pet and status filters, case-insensitively, and re-sorts the results. Because `Morning feeding` was marked complete, it appears only under "completed" and disappears from the incomplete views. In the Streamlit UI, marking a daily task complete also auto-generates tomorrow's occurrence (id like `task-001@2026-11-29`) with duplicate suppression.
 
 ## Design Decisions
 
